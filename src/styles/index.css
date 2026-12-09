@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import '@fontsource/baloo-thambi-2/500.css';
+@import '@fontsource/baloo-thambi-2/700.css';
+@import '@fontsource/baloo-thambi-2/800.css';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/600.css';
+
+@theme {
+  --font-display: 'Baloo Thambi 2', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-sans: 'Noto Sans Tamil', 'Baloo Thambi 2', system-ui, sans-serif;
+  --color-plum-950: #1d0f26;
+  --color-plum-900: #2a1636;
+  --color-plum-800: #3b1f4a;
+  --color-plum-700: #55306a;
+  --color-plum-500: #8a5aa8;
+  --color-marigold: #ffb300;
+  --color-marigold-soft: #ffe08a;
+  --color-kumkum: #d7263d;
+  --color-turmeric: #f6c945;
+  --color-jasmine: #fff8e7;
+  --color-peacock: #0f7c80;
+  --color-leaf: #4caf50;
+  --color-sky: #4f9be3;
+  --shadow-toon: 0 4px 0 0 rgb(29 15 38 / 0.85);
+  --shadow-toon-sm: 0 2px 0 0 rgb(29 15 38 / 0.85);
+  --radius-blob: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-plum-950);
+  color: var(--color-jasmine);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+/* Kolam dot grid used on menus */
+.kolam-bg {
+  background-color: var(--color-plum-900);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 248 231 / 0.12) 1.4px, transparent 1.6px),
+    radial-gradient(circle at 50% 120%, rgb(255 179 0 / 0.18), transparent 60%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-plum-950 px-4 py-2 font-display font-bold leading-tight transition select-none disabled:cursor-not-allowed disabled:opacity-45;
+    box-shadow: var(--shadow-toon);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 rgb(29 15 38 / 0.85);
+  }
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 3px solid var(--color-marigold-soft);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    @apply bg-marigold text-plum-950 hover:brightness-110;
+  }
+  .btn-red {
+    @apply bg-kumkum text-jasmine hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply bg-plum-700/80 text-jasmine hover:bg-plum-700;
+  }
+  .btn-teal {
+    @apply bg-peacock text-jasmine hover:brightness-110;
+  }
+  .panel {
+    @apply rounded-[var(--radius-blob)] border-2 border-plum-950 bg-plum-800/92 text-jasmine backdrop-blur-md;
+    box-shadow: var(--shadow-toon);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border-2 border-plum-950 bg-plum-700/90 px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-plum-950 bg-plum-700/90 text-jasmine transition hover:bg-plum-500;
+    box-shadow: var(--shadow-toon-sm);
+  }
+  .icon-btn[aria-pressed='true'] {
+    @apply bg-marigold text-plum-950;
+  }
+  .meter {
+    @apply h-2 overflow-hidden rounded-full bg-plum-950/70;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-plum-500) transparent;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
